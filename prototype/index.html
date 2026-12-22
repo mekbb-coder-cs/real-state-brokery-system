@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Addis Market — Mobile Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link visually-hidden" data-i18n="skipToMain"
+      >Skip to main content</a
+    >
+
+    <header class="app-header">
+      <div class="header-top">
+        <span class="brand" data-i18n="brandName">Addis Market</span>
+        <div class="lang-bar" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-lang="am" aria-pressed="false">አማ</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="true">EN</button>
+          <button type="button" class="lang-btn" data-lang="om" aria-pressed="false">OM</button>
+          <button type="button" class="lang-btn" data-lang="ti" aria-pressed="false">ትግ</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" tabindex="-1">
+      <!-- Live region for polite announcements (language change, search count, order status) -->
+      <div id="live-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+      <!-- VIEW 1: BROWSE & SEARCH -->
+      <section id="view-browse" class="view" aria-labelledby="browse-heading">
+        <h1 id="browse-heading" tabindex="-1" data-i18n="browseHeading">Browse Listings</h1>
+
+        <search>
+          <form id="search-form" class="card" novalidate>
+            <div class="form-group">
+              <label for="search-input" data-i18n="searchLabel">Search products or services</label>
+              <input
+                type="search"
+                id="search-input"
+                name="q"
+                autocorrect="off"
+                autocapitalize="none"
+                spellcheck="false"
+                enterkeyhint="search"
+              />
+            </div>
+
+            <div class="filter-row">
+              <div class="form-group">
+                <label for="category-filter" data-i18n="categoryLabel">Category</label>
+                <select id="category-filter" name="category">
+                  <option value="all" data-i18n="allCategories">All categories</option>
+                  <option value="home-goods" data-i18n="catHomeGoods">Home Goods</option>
+                  <option value="home-services" data-i18n="catHomeServices">Home Services</option>
+                  <option value="groceries" data-i18n="catGroceries">Groceries</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="sort-select" data-i18n="sortLabel">Sort by</label>
+                <select id="sort-select" name="sort">
+                  <option value="name" data-i18n="sortName">Name (A–Z)</option>
+                  <option value="price-asc" data-i18n="sortPriceAsc">Price: Low to High</option>
+                  <option value="price-desc" data-i18n="sortPriceDesc">Price: High to Low</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" class="btn-primary" data-i18n="searchBtn">Search</button>
+          </form>
+        </search>
+
+        <p id="results-count" class="results-meta" aria-live="polite"></p>
+        <ul id="listings-grid" class="listings-list"></ul>
+      </section>
+
+      <!-- VIEW 2: CHECKOUT & ETHIOPIAN ADDRESS -->
+      <section id="view-checkout" class="view" aria-labelledby="checkout-heading" hidden>
+        <h1 id="checkout-heading" tabindex="-1" data-i18n="checkoutHeading">
+          Checkout &amp; Delivery Address
+        </h1>
+
+        <div id="selected-item-banner" class="card summary-card" aria-live="polite"></div>
+
+        <form id="checkout-form" class="card" novalidate>
+          <div class="form-group">
+            <label for="customer-phone">
+              <span data-i18n="phoneLabel">Phone number</span> <span aria-hidden="true">*</span>
+            </label>
+            <p id="phone-hint" class="field-hint" data-i18n="phoneHint">Format: +251 9XX XXX XXX</p>
+            <input
+              type="tel"
+              id="customer-phone"
+              name="phone"
+              autocomplete="tel"
+              inputmode="tel"
+              pattern="^\+?2519\d{8}$|^09\d{8}$"
+              aria-describedby="phone-hint phone-error"
+              enterkeyhint="next"
+              required
+            />
+            <p id="phone-error" class="field-error" hidden></p>
+          </div>
+
+          <div class="form-group">
+            <label for="otp-input">
+              <span data-i18n="otpLabel">SMS verification code</span>
+              <span aria-hidden="true">*</span>
+            </label>
+            <p id="otp-hint" class="field-hint" data-i18n="otpHint">
+              Enter 6-digit code (demo: 123456)
+            </p>
+            <input
+              type="text"
+              id="otp-input"
+              name="otp"
+              inputmode="numeric"
+              autocomplete="one-time-code"
+              pattern="\d{6}"
+              maxlength="6"
+              aria-describedby="otp-hint otp-error"
+              enterkeyhint="next"
+              required
+            />
+            <p id="otp-error" class="field-error" hidden></p>
+          </div>
+
+          <fieldset class="address-fieldset">
+            <legend data-i18n="addressLegend">Delivery Address (Addis Ababa)</legend>
+
+            <div class="form-group">
+              <label for="sub-city">
+                <span data-i18n="subCityLabel">Sub-city</span> <span aria-hidden="true">*</span>
+              </label>
+              <select id="sub-city" name="sub_city" aria-describedby="subcity-error" required>
+                <option value="" data-i18n="selectSubCity">Choose sub-city…</option>
+                <option value="Bole">Bole / ቦሌ</option>
+                <option value="Yeka">Yeka / የካ</option>
+                <option value="Kirkos">Kirkos / ቂርቆስ</option>
+                <option value="Arada">Arada / አራዳ</option>
+                <option value="Lideta">Lideta / ልደታ</option>
+                <option value="Nifas Silk-Lafto">Nifas Silk-Lafto / ንፋስ ስልክ</option>
+                <option value="Kolfe Keranio">Kolfe Keranio / ኮልፌ ቀራኒዮ</option>
+                <option value="Gullele">Gullele / ጉለሌ</option>
+                <option value="Addis Ketema">Addis Ketema / አዲስ ከተማ</option>
+                <option value="Akaky Kaliti">Akaky Kaliti / አቃቂ ቃሊቲ</option>
+                <option value="Lemi Kura">Lemi Kura / ለሚ ኩራ</option>
+              </select>
+              <p id="subcity-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="woreda">
+                <span data-i18n="woredaLabel">Woreda</span> <span aria-hidden="true">*</span>
+              </label>
+              <input
+                type="text"
+                id="woreda"
+                name="woreda"
+                inputmode="numeric"
+                maxlength="10"
+                aria-describedby="woreda-error"
+                enterkeyhint="next"
+                required
+              />
+              <p id="woreda-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <label for="landmark">
+                <span data-i18n="landmarkLabel">Landmark &amp; delivery note</span>
+                <span aria-hidden="true">*</span>
+              </label>
+              <p id="landmark-hint" class="field-hint" data-i18n="landmarkHint">
+                Example: Near Edna Mall, blue gate, 2nd floor
+              </p>
+              <textarea
+                id="landmark"
+                name="landmark"
+                rows="2"
+                maxlength="250"
+                aria-describedby="landmark-hint landmark-error"
+                required
+              ></textarea>
+              <p id="landmark-error" class="field-error" hidden></p>
+            </div>
+
+            <div class="form-group">
+              <span id="pin-label" class="label-text" data-i18n="mapPinLabel"
+                >Drop delivery pin (optional)</span
+              >
+              <p id="pin-hint" class="field-hint" data-i18n="mapPinHint">
+                Tap or use arrow keys to adjust pin.
+              </p>
+              <div
+                id="map-pin-pad"
+                class="map-pin-pad"
+                role="application"
+                tabindex="0"
+                aria-labelledby="pin-label"
+                aria-describedby="pin-hint pin-coords"
+              >
+                <div id="map-pin-marker" class="map-pin-marker" aria-hidden="true">📍</div>
+              </div>
+              <p id="pin-coords" class="field-hint" aria-live="polite"></p>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend data-i18n="paymentLegend">Payment Method</legend>
+            <div class="radio-group">
+              <div class="radio-item">
+                <input
+                  type="radio"
+                  id="pay-mobile"
+                  name="payment_method"
+                  value="mobile_money"
+                  checked
+                />
+                <label for="pay-mobile" data-i18n="payMobile"
+                  >Mobile Money (Telebirr / CBE Birr)</label
+                >
+              </div>
+              <div class="radio-item">
+                <input type="radio" id="pay-cod" name="payment_method" value="cod" />
+                <label for="pay-cod" data-i18n="payCod">Cash on Delivery (COD)</label>
+              </div>
+            </div>
+          </fieldset>
+
+          <button type="submit" id="place-order-btn" class="btn-primary" data-i18n="placeOrderBtn">
+            Place Order
+          </button>
+        </form>
+      </section>
+
+      <!-- VIEW 3: DELIVERY TRACKING & REVIEW -->
+      <section id="view-track" class="view" aria-labelledby="track-heading" hidden>
+        <h1 id="track-heading" tabindex="-1" data-i18n="trackHeading">
+          Delivery Status &amp; Review
+        </h1>
+
+        <div class="card">
+          <p class="order-ref" id="track-order-id">ORD-2026-0001</p>
+          <ol id="milestone-list" class="milestone-list"></ol>
+          <button
+            type="button"
+            id="advance-status-btn"
+            class="btn-secondary"
+            data-i18n="simulateStepBtn"
+          >
+            Simulate Next Delivery Step
+          </button>
+        </div>
+
+        <form id="review-form" class="card" hidden novalidate>
+          <h2 data-i18n="reviewHeading">Rate Your Delivery</h2>
+          <div class="form-group">
+            <label for="rating-select" data-i18n="ratingLabel">Rating (1 to 5)</label>
+            <select id="rating-select" name="rating" required>
+              <option value="5">5 ★ — Excellent</option>
+              <option value="4">4 ★ — Good</option>
+              <option value="3">3 ★ — Okay</option>
+              <option value="2">2 ★ — Poor</option>
+              <option value="1">1 ★ — Bad</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="review-comment" data-i18n="reviewCommentLabel">Comment (optional)</label>
+            <textarea id="review-comment" name="comment" rows="2" maxlength="300"></textarea>
+          </div>
+          <button type="submit" class="btn-primary" data-i18n="submitReviewBtn">
+            Submit Review
+          </button>
+        </form>
+        <p id="review-confirmation" class="card summary-card" hidden aria-live="polite"></p>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Primary">
+      <button
+        type="button"
+        class="nav-tab"
+        data-view="browse"
+        aria-current="page"
+        data-i18n="navBrowse"
+      >
+        Browse
+      </button>
+      <button type="button" class="nav-tab" data-view="checkout" data-i18n="navCheckout">
+        Checkout
+      </button>
+      <button type="button" class="nav-tab" data-view="track" data-i18n="navTrack">Track</button>
+    </nav>
+
+    <script src="app.js"></script>
+  </body>
+</html>
